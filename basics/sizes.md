@@ -21,7 +21,7 @@ Remember that:
 # Types
 
 | type | size | range |
-| :==: | :==: | :==: |
+| :--- | :--- | :----- |
 | bool | 1 byte | [0,1] |
 | char | 1 byte | [-127, 127] |
 | unsigned char | 1 byte | [0, 255] |
