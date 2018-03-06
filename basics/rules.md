@@ -1,4 +1,4 @@
-# Software Rules
+# Rules to develop good software
 
 To create good software, is needed:
 

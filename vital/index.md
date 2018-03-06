@@ -9,4 +9,4 @@
 
 The following rules are of vital importance to work with software and humans.
 
-* TODO
+* **TODO**
