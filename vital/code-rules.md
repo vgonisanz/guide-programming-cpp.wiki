@@ -8,6 +8,66 @@ If you work with a team, even if you work alone. Use a code style pretty well do
 
 For cpp you can find a lot of one, code styles for companies or projects.
 
+## My code rules for CPP
+
+Based on other explained above.
+
+1. General
+    + Use English for code names and documentation.
+    + Follow this guide if possible.
+1. Good Style, a project must be:
+    + Organized, use modules and separate in files.
+    + Easy to read and understand.
+    + Maintainable.
+    + Efficient, use functions and structures, avoid copy & paste, reduce defines.
+    + Avoid use of typedefs if is not necessary. ```struct node *x;``` is better and easier to understand than ```node_t x;```.
+1. Encapsulation related elements
+    + Use program files, header files, data sections and function sections.
+    + Declare static variables into sources for encapsulate into single compilation unit.
+    + Global that must be shared with other modules (try to avoid them) will be declared as *extern* in header files and declared inside its source file.
+    + Global inside a module will be declared as *static* only inside source file to encapsulate into single compilation unit.
+    + Private functions will be declared inside source files as *static* and must have a prototype in the beginning of the same source file.
+1. Files and scope:
+    + All header shall have: ```#pragma once``` to prevent multiple inclusion. ```#ifndef VALUE_H``` is not allowed.
+    + Define ```inline``` functions only if have 10 lines or fewer.
+    + Place code in namespaces, with few exceptions. This prevent name conflicts.
+    + Prefer placing non-member functions in a namespace.
+    + Prefer placing function's variables in the narrowest scope possible.
+    + Initialize variables when declaring if is possible.
+1. Classes
+    + Avoid virtual constructor.
+    + Do not define implicit conversions.
+    + A class's public API should make explicit whether the class is copyable, move-only, or neither copyable nor movable.
+    + Virtual destructor is mandatory with inheritance.
+    + Use a struct only for passive objects that carry data; everything else is a class.
+1. Functions
+    + asd
+1. Naming:
+    + Use meaningful names (Good name [rules](/basics/rules))
+    + Global variable and type names: prefix 'g_' + lowercase + '\_' between words. ```Example: int g_total;```
+    + Local variable name: lowercase + '\_' between words. ```Example: int resource_total;```
+    + Function names: lower case + '\_' between words. Static if in source only. ```Example: int parameters_checker(void);```
+    + Write explicit void inside parameter list if there are not parameters. ```Example: int do_stuff(void);```
+    + File names: lowercase + '\_' between words. ```Example: main.cpp;```
+    + Define, enumerators, and constants: uppercase. ```Example: #define BAR_0_ADDRESS 0x000020```
+1. Comments, logs and tracing
+    + Use preferably ```/* HERE YOUR COMMENT */``` and only if needed ```//```.
+    + Comments style must follow [doxygen syntax](http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html) to generate proper documentation automatically.
+1. Formatting
+    + Use white spaces to clarify code with tabs only.
+    + Use blank lines as paragraphs.
+    + Use spacing between variables, parenthesis, and comments.
+    + Use 4-spaces indentation.
+    + All brackets in a new line. **MANDATORY**
+    + Use if, while... without brackets if required.
+    + No body whiles and others must explicitly add a comment and a *;* in a separate line. Example:
+    ```
+    while(read(UART0_FR) & FR_BUSY)
+    {
+        ; /* do nothing */
+    }
+        ```
+
 ## Code Standards and Code styles for C and CPP
 
 Standard can define as a set of technical definitions and guidelines – or simply a “how to” instructions for designers and manufacturers. It gives all the necessary requirements for the product, service, and operation. In this case, for develop source code. But, why Code standard is required?
