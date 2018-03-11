@@ -95,21 +95,28 @@ Based on other explained in code style section like Google code style, etc...
     + File names: lower-case + '\_' between words. ```Example: main.cpp;```
     + Define, enumerators, and constants: upper-case. ```Example: #define BAR_0_ADDRESS 0x000020```
 1. Comments, logs and tracing
-    + Use different streams to print log according the kind of info via std::cin, std::cout, std::cerr, and std::clog. Avoid using printf.
+    + Use different streams to print log according the kind of info via ```std::cin```, ```std::cout```, ```std::cerr```, and ```std::clog```. Avoid using ```printf```.
     + Use preferably ```/* HERE YOUR COMMENT */``` and only if needed ```//``` as long as you are consistent.
     + When writing your comments, write for your audience: the next contributor who will need to understand your code. Be generous, the next one may be you!
+    + Use 4 space indent after code in the same line.
     + Avoid obvious comments.
     + Pay attention to punctuation, spelling, and grammar; it is easier to read well-written comments than badly written ones.
+    + Self-describing code doesn't need a comment.
     + Comments style shall follow [doxygen syntax](http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html) to generate proper documentation automatically.
 1. Formatting
+    + Use ASCII or UTF-8 format if require.
     + Break long lines and strings.
     + Place braces and space.
     + Use white spaces to clarify code with tabs only.
     + Use blank lines as paragraphs.
     + Use spacing between variables, parenthesis, and comments.
-    + Use 4-spaces indentation.
+    + Use 4-spaces indentation. You should set your editor to emit spaces when you hit the tab key.
     + All brackets in a new line. **MANDATORY**
-    + Use if, while... without brackets if required.
+    + Use if, while... without brackets if only one line of code inside.
+    + Prefer no spaces inside parentheses and space outside.
+    + No spaces around period or arrow. Pointer operators do not have trailing spaces.
+    + The contents of namespaces are not indented. Comment with namespace name at the end of each one.
+    * Assignment and binary operators have spaces around them. Parenthesis only space against operator, not variables.
     + No body whiles and others must explicitly add a comment and a *;* in a separate line. Example:
     ```
     while(read(UART0_FR) & FR_BUSY)
